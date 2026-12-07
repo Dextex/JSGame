@@ -1,4 +1,4 @@
-import { addObject } from "./js/registry.js";
+import { addObject } from "./registry.js";
 let ctx;
 let player = new Player("peter");
 
