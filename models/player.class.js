@@ -1,11 +1,49 @@
 class Player {
+  IMAGES_WALING = [
+    "img/2_character_pepe/2_walk/W-21.png",
+    "img/2_character_pepe/2_walk/W-22.png",
+    "img/2_character_pepe/2_walk/W-23.png",
+    "img/2_character_pepe/2_walk/W-24.png",
+    "img/2_character_pepe/2_walk/W-25.png",
+    "img/2_character_pepe/2_walk/W-26.png",
+  ];
+  imageCache = {};
+  currentImage = 0;
+  img;
+
   constructor(name) {
     if (!!Player.instance) {
       return Player.instance;
     }
     Player.instance = this;
+
     this.name = name;
+    this.loadImage(this.IMAGES_WALING[0]);
+    this.loadImages(this.IMAGES_WALING);
+    this.animate();
     return this;
+  }
+
+  loadImage(path) {
+    this.img = new Image();
+    this.img.src = path;
+  }
+
+  loadImages(arr) {
+    arr.forEach((path) => {
+      let img = new Image();
+      img.src = path;
+      this.imageCache[path] = img;
+    });
+  }
+
+  animate() {
+    setInterval(() => {
+      let i = this.currentImage % this.IMAGES_WALING.length;
+      let path = this.IMAGES_WALING[i];
+      this.img = this.imageCache[path];
+      this.currentImage++;
+    }, 100);
   }
 
   print() {
