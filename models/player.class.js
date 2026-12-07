@@ -11,13 +11,11 @@ class Player {
   currentImage = 0;
   img;
 
-  constructor(name) {
+  constructor() {
     if (!!Player.instance) {
       return Player.instance;
     }
     Player.instance = this;
-
-    this.name = name;
     this.loadImage(this.IMAGES_WALING[0]);
     this.loadImages(this.IMAGES_WALING);
     this.animate();
