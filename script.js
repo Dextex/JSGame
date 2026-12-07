@@ -1,7 +1,14 @@
+import { addObject } from "./js/registry.js";
 let ctx;
+
+window.addEventListener("load", init);
 
 function init() {
   test();
+  let player = new Player("peter");
+  console.log(player);
+  addObject(player);
+  player.print();
 }
 
 function test() {
