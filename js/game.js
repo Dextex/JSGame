@@ -1,4 +1,4 @@
-import { addObject } from "./registry.js";
+import { World } from "../models/world.class.js";
 
 window.addEventListener("load", init);
 
