@@ -2,13 +2,16 @@ import { addObject } from "../js/registry.js";
 import { Player } from "../models/player.class.js";
 
 export class World {
-  player = new Player();
+  player;
   canvas;
   ctx;
+  keyboard;
 
-  constructor(canvas) {
+  constructor(canvas, keyboard) {
     this.canvas = canvas;
+    this.keyboard = keyboard;
     this.ctx = this.canvas.getContext("2d");
+    this.player = new Player();
     addObject(this.player);
     this.draw();
   }
