@@ -55,39 +55,32 @@ export class Player {
   }
 
   keyDownListener(e) {
-    let code = e.keyCode;
+    this.setkey(true, e);
     console.log(this.keyboard);
-    switch (code) {
-      case 37:
-        this.keyboard.LEFT = true;
-        break; //Left key
-      case 38:
-        this.keyboard.UP = true;
-        break; //Up key
-      case 39:
-        this.keyboard.RIGHT = true;
-        break; //Right key
-      case 40:
-        this.keyboard.DOWN = true;
-        break; //Down key
-    }
   }
 
   keyUpListener(e) {
-    let code = e.keyCode;
+    this.setkey(false, e);
+  }
 
+  setkey(isKeyDown, e) {
+    let code = e.key;
     switch (code) {
-      case 37:
-        this.keyboard.LEFT = false;
+      case "a":
+      case "ArrowLeft":
+        this.keyboard.LEFT = isKeyDown;
         break; //Left key
-      case 38:
-        this.keyboard.UP = false;
+      case "w":
+      case "ArrowUp":
+        this.keyboard.UP = isKeyDown;
         break; //Up key
-      case 39:
-        this.keyboard.RIGHT = false;
+      case "d":
+      case "ArrowRight":
+        this.keyboard.RIGHT = isKeyDown;
         break; //Right key
-      case 40:
-        this.keyboard.DOWN = false;
+      case "s":
+      case "ArrowDown":
+        this.keyboard.DOWN = isKeyDown;
         break; //Down key
     }
   }
