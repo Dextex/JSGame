@@ -43,8 +43,4 @@ export class Player {
       this.currentImage++;
     }, 100);
   }
-
-  print() {
-    console.log(this.name);
-  }
 }
