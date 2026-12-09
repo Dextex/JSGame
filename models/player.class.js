@@ -1,3 +1,5 @@
+import { Keyboard } from "./keyboard.class.js";
+
 export class Player {
   IMAGES_WALING = [
     "img/2_character_pepe/2_walk/W-21.png",
@@ -10,15 +12,24 @@ export class Player {
   imageCache = {};
   currentImage = 0;
   img;
+  keyboard;
 
-  constructor() {
+  constructor(keyboard) {
     if (!!Player.instance) {
       return Player.instance;
     }
     Player.instance = this;
+
+    this.keyDownListener = this.keyDownListener.bind(this);
+    this.keyUpListener = this.keyUpListener.bind(this);
+    window.addEventListener("keydown", this.keyDownListener);
+    window.addEventListener("keyup", this.keyUpListener);
+
+    this.keyboard = keyboard;
     this.loadImage(this.IMAGES_WALING[0]);
     this.loadImages(this.IMAGES_WALING);
-    this.animate();
+    this.update();
+
     return this;
   }
 
@@ -35,12 +46,56 @@ export class Player {
     });
   }
 
-  animate() {
+  update() {
     setInterval(() => {
-      let i = this.currentImage % this.IMAGES_WALING.length;
-      let path = this.IMAGES_WALING[i];
-      this.img = this.imageCache[path];
-      this.currentImage++;
+      this.animate();
+      // console.log(this.keyboard);
+      // console.log(this.keyboard.LEFT);
     }, 100);
+  }
+
+  keyDownListener(e) {
+    let code = e.keyCode;
+    console.log(this.keyboard);
+    switch (code) {
+      case 37:
+        this.keyboard.LEFT = true;
+        break; //Left key
+      case 38:
+        this.keyboard.UP = true;
+        break; //Up key
+      case 39:
+        this.keyboard.RIGHT = true;
+        break; //Right key
+      case 40:
+        this.keyboard.DOWN = true;
+        break; //Down key
+    }
+  }
+
+  keyUpListener(e) {
+    let code = e.keyCode;
+
+    switch (code) {
+      case 37:
+        this.keyboard.LEFT = false;
+        break; //Left key
+      case 38:
+        this.keyboard.UP = false;
+        break; //Up key
+      case 39:
+        this.keyboard.RIGHT = false;
+        break; //Right key
+      case 40:
+        this.keyboard.DOWN = false;
+        break; //Down key
+    }
+  }
+
+  animate() {
+    let i = this.currentImage % this.IMAGES_WALING.length;
+    let path = this.IMAGES_WALING[i];
+    this.img = this.imageCache[path];
+    this.currentImage++;
   }
 }

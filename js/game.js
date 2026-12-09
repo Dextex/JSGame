@@ -5,6 +5,7 @@ window.addEventListener("load", init);
 
 function init() {
   let canvas = document.getElementById("gameField");
-  let world = new World(canvas, keyboard);
+
   let keyboard = new Keyboard();
+  let world = new World(canvas, keyboard);
 }

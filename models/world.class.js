@@ -11,7 +11,7 @@ export class World {
     this.canvas = canvas;
     this.keyboard = keyboard;
     this.ctx = this.canvas.getContext("2d");
-    this.player = new Player();
+    this.player = new Player(this.keyboard);
     addObject(this.player);
     this.draw();
   }
