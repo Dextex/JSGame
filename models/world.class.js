@@ -18,7 +18,13 @@ export class World {
 
   draw() {
     this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
-    this.ctx.drawImage(this.player.img, 20, 20, 50, 105);
+    this.ctx.drawImage(
+      this.player.img,
+      this.player.x,
+      this.player.y,
+      this.player.width,
+      this.player.height,
+    );
 
     let self = this;
     requestAnimationFrame(function () {

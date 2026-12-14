@@ -13,7 +13,11 @@ export class Player {
   currentImage = 0;
   img;
   keyboard;
-  speed = 10;
+  speed = 1;
+  height = 100;
+  width = 50;
+  x = 120;
+  y = 280;
 
   constructor(keyboard) {
     if (!!Player.instance) {
@@ -44,12 +48,26 @@ export class Player {
 
   update() {
     setInterval(() => {
-      this.animate();
-      this.move();
+      if (this.keyboard.LEFT) {
+        this.animate();
+      }
+      if (this.keyboard.RIGHT) {
+        this.animate();
+      }
     }, 100);
+    setInterval(() => {
+      this.move();
+    }, 1000 / 60);
   }
 
-  move() {}
+  move() {
+    if (this.keyboard.LEFT) {
+      this.x -= this.speed;
+    }
+    if (this.keyboard.RIGHT) {
+      this.x += this.speed;
+    }
+  }
 
   animate() {
     let i = this.currentImage % this.IMAGES_WALING.length;
