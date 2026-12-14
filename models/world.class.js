@@ -18,6 +18,14 @@ export class World {
 
   draw() {
     this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+
+    if (this.player.otherDirection) {
+      this.ctx.save();
+      this.ctx.translate(this.player.width, 0);
+      this.ctx.scale(-1, 1);
+      this.player.x = this.player.x * -1;
+    }
+
     this.ctx.drawImage(
       this.player.img,
       this.player.x,
@@ -26,6 +34,10 @@ export class World {
       this.player.height,
     );
 
+    if (this.player.otherDirection) {
+      this.ctx.restore();
+      this.player.x = this.player.x * -1;
+    }
     let self = this;
     requestAnimationFrame(function () {
       self.draw();

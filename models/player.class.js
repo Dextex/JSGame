@@ -18,6 +18,7 @@ export class Player {
   width = 50;
   x = 120;
   y = 280;
+  otherDirection = false;
 
   constructor(keyboard) {
     if (!!Player.instance) {
@@ -49,9 +50,11 @@ export class Player {
   update() {
     setInterval(() => {
       if (this.keyboard.LEFT) {
+        this.otherDirection = true;
         this.animate();
       }
       if (this.keyboard.RIGHT) {
+        this.otherDirection = false;
         this.animate();
       }
     }, 100);
