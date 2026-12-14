@@ -13,17 +13,13 @@ export class Player {
   currentImage = 0;
   img;
   keyboard;
+  speed = 10;
 
   constructor(keyboard) {
     if (!!Player.instance) {
       return Player.instance;
     }
     Player.instance = this;
-
-    this.keyDownListener = this.keyDownListener.bind(this);
-    this.keyUpListener = this.keyUpListener.bind(this);
-    window.addEventListener("keydown", this.keyDownListener);
-    window.addEventListener("keyup", this.keyUpListener);
 
     this.keyboard = keyboard;
     this.loadImage(this.IMAGES_WALING[0]);
@@ -49,41 +45,11 @@ export class Player {
   update() {
     setInterval(() => {
       this.animate();
-      // console.log(this.keyboard);
-      // console.log(this.keyboard.LEFT);
+      this.move();
     }, 100);
   }
 
-  keyDownListener(e) {
-    this.setkey(true, e);
-    console.log(this.keyboard);
-  }
-
-  keyUpListener(e) {
-    this.setkey(false, e);
-  }
-
-  setkey(isKeyDown, e) {
-    let code = e.key;
-    switch (code) {
-      case "a":
-      case "ArrowLeft":
-        this.keyboard.LEFT = isKeyDown;
-        break; //Left key
-      case "w":
-      case "ArrowUp":
-        this.keyboard.UP = isKeyDown;
-        break; //Up key
-      case "d":
-      case "ArrowRight":
-        this.keyboard.RIGHT = isKeyDown;
-        break; //Right key
-      case "s":
-      case "ArrowDown":
-        this.keyboard.DOWN = isKeyDown;
-        break; //Down key
-    }
-  }
+  move() {}
 
   animate() {
     let i = this.currentImage % this.IMAGES_WALING.length;
