@@ -19,6 +19,8 @@ export class Player {
   x = 120;
   y = 280;
   otherDirection = false;
+  speedY = 0;
+  acceleration = 1;
 
   constructor(keyboard) {
     if (!!Player.instance) {
@@ -58,18 +60,18 @@ export class Player {
         this.animate();
       }
     }, 100);
-    setInterval(() => {
-      this.move();
-    }, 1000 / 60);
+    this.move();
   }
 
   move() {
-    if (this.keyboard.LEFT) {
-      this.x -= this.speed;
-    }
-    if (this.keyboard.RIGHT) {
-      this.x += this.speed;
-    }
+    setInterval(() => {
+      if (this.keyboard.LEFT) {
+        this.x -= this.speed;
+      }
+      if (this.keyboard.RIGHT) {
+        this.x += this.speed;
+      }
+    }, 1000 / 60);
   }
 
   animate() {
