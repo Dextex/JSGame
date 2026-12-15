@@ -17,7 +17,7 @@ export class Player {
   height = 100;
   width = 50;
   x = 120;
-  y = 180;
+  y = 80;
   otherDirection = false;
   speedY = 0;
   acceleration = 1;
@@ -32,8 +32,6 @@ export class Player {
     this.loadImage(this.IMAGES_WALING[0]);
     this.loadImages(this.IMAGES_WALING);
     this.update();
-    this.applyGravity();
-
     return this;
   }
 
@@ -62,7 +60,7 @@ export class Player {
       }
     }, 100);
     this.move();
-    // this.applyGravity();
+    this.applyGravity();
   }
 
   move() {
@@ -73,18 +71,25 @@ export class Player {
       if (this.keyboard.RIGHT) {
         this.x += this.speed;
       }
+      if (this.keyboard.UP && !this.isInAir()) {
+        this.speedY = 20;
+      }
     }, 1000 / 25);
   }
 
   applyGravity() {
-    setInterval(() => {
-      console.log("hey");
+    console.log("ddd");
 
-      if (this.y < 280) {
+    setInterval(() => {
+      if (this.isInAir() || this.speedY > 0) {
         this.y -= this.speedY;
         this.speedY -= this.acceleration;
       }
     }, 1000 / 25);
+  }
+
+  isInAir() {
+    return this.y < 180;
   }
 
   animate() {
