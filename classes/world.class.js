@@ -1,5 +1,5 @@
 import { addObject } from "../js/registry.js";
-import { Player } from "../models/player.class.js";
+import { Player } from "../classes/player.class.js";
 
 export class World {
   player;
