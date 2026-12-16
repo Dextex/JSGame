@@ -12,10 +12,10 @@ export class Player {
   img;
   keyboard;
   speed = 250;
-  height = 100;
-  width = 50;
-  x = 120;
-  y = 80;
+  // height = 100;
+  // width = 50;
+  // x = 120;
+  // y = 80;
   otherDirection = false;
   gravity = 2000;
   speedY = 0;
