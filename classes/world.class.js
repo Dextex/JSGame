@@ -18,11 +18,11 @@ export class World {
   }
 
   loop(now) {
-    this.deltaTime = (now - this.last) / 1000;
-    this.deltaTime = Math.min(this.deltaTime, 0.05);
+    let deltaTime = (now - this.last) / 1000;
+    deltaTime = Math.min(deltaTime, 0.05);
     this.last = now;
     let self = this;
-    this.update(this.deltaTime);
+    this.update(deltaTime);
     this.draw();
     requestAnimationFrame(function (now) {
       self.loop(now);
