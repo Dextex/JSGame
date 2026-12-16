@@ -22,11 +22,6 @@ export class Player {
   groundY = 300;
 
   constructor(keyboard) {
-    if (!!Player.instance) {
-      return Player.instance;
-    }
-    Player.instance = this;
-
     this.keyboard = keyboard;
     this.loadImage(this.IMAGES_WALING[0]);
     this.loadImages(this.IMAGES_WALING);
