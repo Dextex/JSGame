@@ -1,4 +1,3 @@
-import { addObject } from "../js/registry.js";
 import { Player } from "../classes/player.class.js";
 
 export class World {
@@ -6,13 +5,14 @@ export class World {
   canvas;
   ctx;
   keyboard;
+  objectList = [];
 
   constructor(canvas, keyboard) {
     this.canvas = canvas;
     this.keyboard = keyboard;
     this.ctx = this.canvas.getContext("2d");
     this.player = new Player(this.keyboard);
-    addObject(this.player);
+    this.objectList.push(this.player);
     this.last = performance.now();
     this.loop(this.last);
   }
@@ -30,30 +30,15 @@ export class World {
   }
 
   update(dt) {
-    this.player.update(dt);
+    this.objectList.forEach((object) => {
+      object.update(dt);
+    });
   }
 
   draw() {
     this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
-    this.player.draw(this.ctx);
-    // if (this.player.otherDirection) {
-    //   this.ctx.save();
-    //   this.ctx.translate(this.player.width, 0);
-    //   this.ctx.scale(-1, 1);
-    //   this.player.x = this.player.x * -1;
-    // }
-
-    // this.ctx.drawImage(
-    //   this.player.img,
-    //   this.player.x,
-    //   this.player.y,
-    //   this.player.width,
-    //   this.player.height,
-    // );
-
-    // if (this.player.otherDirection) {
-    //   this.ctx.restore();
-    //   this.player.x = this.player.x * -1;
-    // }
+    this.objectList.forEach((object) => {
+      object.draw(this.ctx);
+    });
   }
 }
