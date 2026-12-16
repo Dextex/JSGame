@@ -78,8 +78,6 @@ export class Player {
   }
 
   applyGravity() {
-    console.log("ddd");
-
     setInterval(() => {
       if (this.isInAir() || this.speedY > 0) {
         this.y -= this.speedY;
