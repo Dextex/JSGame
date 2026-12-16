@@ -49,13 +49,16 @@ export class Player {
   update(dt) {
     this.move(dt);
     this.applyGravity(dt);
+    this.animate();
   }
 
   move(dt) {
     if (this.keyboard.LEFT) {
+      this.otherDirection = true;
       this.x -= this.speed * dt;
     }
     if (this.keyboard.RIGHT) {
+      this.otherDirection = false;
       this.x += this.speed * dt;
     }
     if (this.keyboard.UP && !this.isInAir()) {
@@ -82,5 +85,17 @@ export class Player {
     let path = this.IMAGES_WALING[i];
     this.img = this.imageCache[path];
     this.currentImage++;
+  }
+
+  draw(ctx) {
+    if (this.otherDirection) {
+      ctx.save();
+      ctx.translate(this.x + this.width, this.y);
+      ctx.scale(-1, 1);
+      ctx.drawImage(this.img, 0, 0, this.width, this.height);
+      ctx.restore();
+    } else {
+      ctx.drawImage(this.img, this.x, this.y, this.width, this.height);
+    }
   }
 }
