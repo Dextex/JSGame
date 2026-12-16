@@ -1,5 +1,3 @@
-import { Keyboard } from "./keyboard.class.js";
-
 export class Player {
   IMAGES_WALING = [
     "img/2_character_pepe/2_walk/W-21.png",
@@ -19,8 +17,9 @@ export class Player {
   x = 120;
   y = 80;
   otherDirection = false;
+  gravity = 2000;
   speedY = 0;
-  acceleration = 1;
+  groundY = 300;
 
   constructor(keyboard) {
     if (!!Player.instance) {
@@ -31,7 +30,6 @@ export class Player {
     this.keyboard = keyboard;
     this.loadImage(this.IMAGES_WALING[0]);
     this.loadImages(this.IMAGES_WALING);
-    // this.update();
     return this;
   }
 
@@ -48,21 +46,6 @@ export class Player {
     });
   }
 
-  // update() {
-  //   setInterval(() => {
-  //     if (this.keyboard.LEFT) {
-  //       this.otherDirection = true;
-  //       this.animate();
-  //     }
-  //     if (this.keyboard.RIGHT) {
-  //       this.otherDirection = false;
-  //       this.animate();
-  //     }
-  //   }, 100);
-  //   this.move();
-  //   this.applyGravity();
-  // }
-
   update(dt) {
     this.move(dt);
     this.applyGravity(dt);
@@ -76,19 +59,22 @@ export class Player {
       this.x += this.speed * dt;
     }
     if (this.keyboard.UP && !this.isInAir()) {
-      this.speedY = 20;
+      this.speedY = -700;
     }
   }
 
   applyGravity(dt) {
-    if (this.isInAir() || this.speedY > 0) {
-      this.y -= this.speedY;
-      this.speedY -= this.acceleration;
+    this.speedY += this.gravity * dt;
+    this.y += this.speedY * dt;
+
+    if (this.y > this.groundY) {
+      this.y = this.groundY;
+      this.speedY = 0;
     }
   }
 
   isInAir() {
-    return this.y < 180;
+    return this.y < this.groundY;
   }
 
   animate() {

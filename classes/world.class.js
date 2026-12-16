@@ -13,9 +13,8 @@ export class World {
     this.ctx = this.canvas.getContext("2d");
     this.player = new Player(this.keyboard);
     addObject(this.player);
-    // this.draw();
     this.last = performance.now();
-    this.loop();
+    this.loop(this.last);
   }
 
   loop(now) {
@@ -56,9 +55,5 @@ export class World {
       this.ctx.restore();
       this.player.x = this.player.x * -1;
     }
-    let self = this;
-    requestAnimationFrame(function () {
-      self.draw();
-    });
   }
 }
