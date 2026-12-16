@@ -13,7 +13,7 @@ export class Player {
   currentImage = 0;
   img;
   keyboard;
-  speed = 1;
+  speed = 250;
   height = 100;
   width = 50;
   x = 120;
@@ -31,7 +31,7 @@ export class Player {
     this.keyboard = keyboard;
     this.loadImage(this.IMAGES_WALING[0]);
     this.loadImages(this.IMAGES_WALING);
-    this.update();
+    // this.update();
     return this;
   }
 
@@ -48,42 +48,43 @@ export class Player {
     });
   }
 
-  update() {
-    setInterval(() => {
-      if (this.keyboard.LEFT) {
-        this.otherDirection = true;
-        this.animate();
-      }
-      if (this.keyboard.RIGHT) {
-        this.otherDirection = false;
-        this.animate();
-      }
-    }, 100);
-    this.move();
-    this.applyGravity();
+  // update() {
+  //   setInterval(() => {
+  //     if (this.keyboard.LEFT) {
+  //       this.otherDirection = true;
+  //       this.animate();
+  //     }
+  //     if (this.keyboard.RIGHT) {
+  //       this.otherDirection = false;
+  //       this.animate();
+  //     }
+  //   }, 100);
+  //   this.move();
+  //   this.applyGravity();
+  // }
+
+  update(dt) {
+    this.move(dt);
+    this.applyGravity(dt);
   }
 
-  move() {
-    setInterval(() => {
-      if (this.keyboard.LEFT) {
-        this.x -= this.speed;
-      }
-      if (this.keyboard.RIGHT) {
-        this.x += this.speed;
-      }
-      if (this.keyboard.UP && !this.isInAir()) {
-        this.speedY = 20;
-      }
-    }, 1000 / 25);
+  move(dt) {
+    if (this.keyboard.LEFT) {
+      this.x -= this.speed * dt;
+    }
+    if (this.keyboard.RIGHT) {
+      this.x += this.speed * dt;
+    }
+    if (this.keyboard.UP && !this.isInAir()) {
+      this.speedY = 20;
+    }
   }
 
-  applyGravity() {
-    setInterval(() => {
-      if (this.isInAir() || this.speedY > 0) {
-        this.y -= this.speedY;
-        this.speedY -= this.acceleration;
-      }
-    }, 1000 / 25);
+  applyGravity(dt) {
+    if (this.isInAir() || this.speedY > 0) {
+      this.y -= this.speedY;
+      this.speedY -= this.acceleration;
+    }
   }
 
   isInAir() {
