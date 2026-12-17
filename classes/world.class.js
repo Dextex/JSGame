@@ -1,4 +1,5 @@
 import { Player } from "../classes/player.class.js";
+import { Level } from "../classes/level.class.js";
 
 export class World {
   player;
@@ -15,6 +16,9 @@ export class World {
     this.objectList.push(this.player);
     this.last = performance.now();
     this.loop(this.last);
+
+    this.level = new Level(10, 10);
+    console.log(this.level);
   }
 
   loop(now) {
