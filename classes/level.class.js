@@ -1,11 +1,14 @@
 import { TILES } from "../js/tiles.js";
+import { GameObject } from "./gameObject.class.js";
 
-export class Level {
+export class Level extends GameObject {
   map = [];
   mapWidth = 10;
   mapHeight = 10;
+  tileSize = 64;
 
   constructor(mapWidth, mapHeight) {
+    super();
     this.mapWidth = mapWidth;
     this.mapHeight = mapHeight;
     this.initMap();
@@ -23,5 +26,17 @@ export class Level {
 
   getRandomInt(max) {
     return Math.floor(Math.random() * max);
+  }
+
+  draw(ctx) {
+    for (let y = 0; y < this.mapHeight; y++) {
+      for (let x = 0; x < this.mapWidth; x++) {
+        let tile = TILES[this.map[y][x]];
+        if (tile) {
+          ctx.fillStyle = tile.color;
+          ctx.fillRect(x * this.tileSize, y * this.tileSize, this.tileSize, this.tileSize);
+        }
+      }
+    }
   }
 }

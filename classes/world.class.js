@@ -12,13 +12,15 @@ export class World {
     this.canvas = canvas;
     this.keyboard = keyboard;
     this.ctx = this.canvas.getContext("2d");
+
+    this.level = new Level(10, 10);
+    this.objectList.push(this.level);
+    console.log(this.level);
+
     this.player = new Player(this.keyboard);
     this.objectList.push(this.player);
     this.last = performance.now();
     this.loop(this.last);
-
-    this.level = new Level(10, 10);
-    console.log(this.level);
   }
 
   loop(now) {
