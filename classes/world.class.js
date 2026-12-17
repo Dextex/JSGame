@@ -17,7 +17,6 @@ export class World {
 
     this.level = new Level(30, 10);
     this.objectList.push(this.level);
-    console.log(this.level);
 
     this.player = new Player(this.keyboard);
     this.objectList.push(this.player);
@@ -44,7 +43,12 @@ export class World {
     this.objectList.forEach((object) => {
       object.update(dt);
     });
-    this.camera.followTarget(this.player, this.canvas.width, this.canvas.height);
+    this.camera.followTarget(
+      this.player,
+      this.canvas.width,
+      this.canvas.height,
+      this.level.levelWidth,
+    );
   }
 
   draw() {

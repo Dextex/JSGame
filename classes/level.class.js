@@ -6,12 +6,14 @@ export class Level extends GameObject {
   mapWidth = 10;
   mapHeight = 10;
   tileSize = 64;
+  levelWidth;
 
   constructor(mapWidth, mapHeight) {
     super();
     this.mapWidth = mapWidth;
     this.mapHeight = mapHeight;
     this.initMap();
+    this.levelWidth = this.getLevelWidth();
   }
 
   initMap() {
@@ -22,6 +24,10 @@ export class Level extends GameObject {
       }
       this.map.push(tempArray);
     }
+  }
+
+  getLevelWidth() {
+    return this.mapWidth * this.tileSize;
   }
 
   getRandomInt(max) {
