@@ -1,3 +1,5 @@
+import { TILES } from "../js/tiles.js";
+
 export class Level {
   map = [];
   mapWidth = 10;
@@ -7,17 +9,19 @@ export class Level {
     this.mapWidth = mapWidth;
     this.mapHeight = mapHeight;
     this.initMap();
-    console.log(this.map);
   }
 
   initMap() {
-    let value = 1;
     for (let y = 0; y < this.mapHeight; y++) {
       let tempArray = [];
       for (let x = 0; x < this.mapWidth; x++) {
-        tempArray.push(value);
+        tempArray.push(this.getRandomInt(3));
       }
       this.map.push(tempArray);
     }
+  }
+
+  getRandomInt(max) {
+    return Math.floor(Math.random() * max);
   }
 }
