@@ -1,5 +1,6 @@
 import { Player } from "../classes/player.class.js";
 import { Level } from "../classes/level.class.js";
+import { Camera } from "./camera.class.js";
 
 export class World {
   player;
@@ -7,18 +8,22 @@ export class World {
   ctx;
   keyboard;
   objectList = [];
+  camera;
 
   constructor(canvas, keyboard) {
     this.canvas = canvas;
     this.keyboard = keyboard;
     this.ctx = this.canvas.getContext("2d");
 
-    this.level = new Level(10, 10);
+    this.level = new Level(30, 10);
     this.objectList.push(this.level);
     console.log(this.level);
 
     this.player = new Player(this.keyboard);
     this.objectList.push(this.player);
+
+    this.camera = new Camera();
+
     this.last = performance.now();
     this.loop(this.last);
   }
@@ -39,12 +44,16 @@ export class World {
     this.objectList.forEach((object) => {
       object.update(dt);
     });
+    this.camera.followTarget(this.player, this.canvas.width, this.canvas.height);
   }
 
   draw() {
     this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+    this.ctx.save();
+    this.ctx.translate(-this.camera.posx, 0);
     this.objectList.forEach((object) => {
       object.draw(this.ctx);
     });
+    this.ctx.restore();
   }
 }
