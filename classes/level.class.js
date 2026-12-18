@@ -22,6 +22,7 @@ export class Level extends GameObject {
     this.mapHeight = mapHeight;
     //this.initMap();
     this.levelWidth = this.getLevelWidth();
+    this.tests();
   }
 
   initMap() {
@@ -44,6 +45,21 @@ export class Level extends GameObject {
 
   getRandomInt(max) {
     return Math.floor(Math.random() * max);
+  }
+
+  isSolid(xPos, yPos) {
+    let x = Math.floor(xPos / this.tileSize);
+    let y = Math.floor(yPos / this.tileSize);
+    if (x >= this.mapWidth || y >= this.mapHeight || x < 0 || y < 0) {
+      return false;
+    }
+    let tileIndex = this.map[y][x];
+    if (tileIndex) {
+      let tile = TILES[tileIndex];
+      return tile.solid;
+    } else {
+      return false;
+    }
   }
 
   draw(ctx) {
