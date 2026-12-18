@@ -15,7 +15,7 @@ export class World {
     this.keyboard = keyboard;
     this.ctx = this.canvas.getContext("2d");
 
-    this.level = new Level(30, 8);
+    this.level = new Level(30, 7);
     this.objectList.push(this.level);
 
     this.player = new Player(this.keyboard);
