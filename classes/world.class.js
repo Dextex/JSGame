@@ -33,6 +33,7 @@ export class World {
     this.last = now;
     let self = this;
     this.update(deltaTime);
+    this.checkGroundCollsion();
     this.draw();
     requestAnimationFrame(function (now) {
       self.loop(now);
@@ -59,5 +60,24 @@ export class World {
       object.draw(this.ctx);
     });
     this.ctx.restore();
+  }
+
+  checkGroundCollsion() {
+    let bound = this.player.collider.bounds;
+    let bottenLeftX = bound.x;
+    let bottenLeftY = bound.y + bound.height;
+    let bottenRightX = bound.x + bound.width;
+    let bottenRightY = bound.y + bound.height;
+    let isRightGrounded = this.level.isSolid(bottenRightX, bottenRightY);
+    let isLeftGrounded = this.level.isSolid(bottenLeftX, bottenLeftY);
+    if ((isLeftGrounded || isRightGrounded) && this.player.speedY >= 0) {
+      let row = Math.floor(bottenLeftY / this.level.tileSize);
+      let tileTop = row * this.level.tileSize;
+      let collider = this.player.collider;
+      this.player.y = tileTop - collider.offsetY - collider.height;
+      this.player.speedY = 0;
+      this.player.isGrounded = true;
+      collider.getBounds();
+    }
   }
 }

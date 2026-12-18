@@ -14,6 +14,8 @@ export class Player extends MovableObject {
   currentImage = 0;
   img;
   keyboard;
+  collider;
+  isGrounded = true;
 
   constructor(keyboard) {
     super();
@@ -51,7 +53,8 @@ export class Player extends MovableObject {
       this.otherDirection = false;
       this.x += this.speed * dt;
     }
-    if (this.keyboard.UP && !this.isInAir()) {
+    if (this.keyboard.UP && this.isGrounded) {
+      this.isGrounded = false;
       this.speedY = -700;
     }
   }
