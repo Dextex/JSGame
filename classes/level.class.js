@@ -20,9 +20,7 @@ export class Level extends GameObject {
     super();
     this.mapWidth = mapWidth;
     this.mapHeight = mapHeight;
-    //this.initMap();
     this.levelWidth = this.getLevelWidth();
-    this.tests();
   }
 
   initMap() {

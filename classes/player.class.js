@@ -1,3 +1,4 @@
+import { BoxCollider } from "./boxCollider.class.js";
 import { MovableObject } from "./movableOject.class.js";
 
 export class Player extends MovableObject {
@@ -19,6 +20,7 @@ export class Player extends MovableObject {
     this.keyboard = keyboard;
     this.loadImage(this.IMAGES_WALING[0]);
     this.loadImages(this.IMAGES_WALING);
+    this.collider = new BoxCollider(this, 0, 26, 50, 70);
   }
 
   loadImage(path) {

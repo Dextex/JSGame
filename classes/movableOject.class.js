@@ -7,6 +7,7 @@ export class MovableObject extends GameObject {
   groundY = 300;
 
   update(dt) {
+    super.update();
     this.applyGravity(dt);
   }
 
