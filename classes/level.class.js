@@ -20,7 +20,11 @@ export class Level extends GameObject {
     for (let y = 0; y < this.mapHeight; y++) {
       let tempArray = [];
       for (let x = 0; x < this.mapWidth; x++) {
-        tempArray.push(this.getRandomInt(3));
+        if (y == this.mapHeight - 1) {
+          tempArray.push(2);
+        } else {
+          tempArray.push(0);
+        }
       }
       this.map.push(tempArray);
     }
