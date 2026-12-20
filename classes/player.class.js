@@ -59,10 +59,6 @@ export class Player extends MovableObject {
     }
   }
 
-  isInAir() {
-    return this.y < this.groundY;
-  }
-
   animate() {
     let i = this.currentImage % this.IMAGES_WALING.length;
     let path = this.IMAGES_WALING[i];
