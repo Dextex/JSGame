@@ -110,6 +110,8 @@ export class World {
       this.player.y = tileTop - collider.offsetY - collider.height;
       this.player.speedY = 0;
       this.player.isGrounded = true;
+    } else {
+      this.player.isGrounded = false;
     }
     // TOP
 
