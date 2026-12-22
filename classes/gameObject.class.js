@@ -5,11 +5,13 @@ export class GameObject {
   y = 80;
   otherDirection = false;
   collider;
+
   update() {
     if (this.collider) {
       this.collider.getBounds();
     }
   }
+
   draw(ctx) {
     if (this.otherDirection) {
       ctx.save();
@@ -24,5 +26,6 @@ export class GameObject {
       this.collider.draw(ctx);
     }
   }
+
   constructor() {}
 }

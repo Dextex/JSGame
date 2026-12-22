@@ -40,18 +40,19 @@ export class Player extends MovableObject {
 
   update(dt) {
     super.update(dt);
-    this.move(dt);
+    this.moveDirection();
     this.animate();
   }
 
-  move(dt) {
+  moveDirection() {
     if (this.keyboard.LEFT) {
       this.otherDirection = true;
-      this.x -= this.speed * dt;
-    }
-    if (this.keyboard.RIGHT) {
+      this.speedX = -this.speed;
+    } else if (this.keyboard.RIGHT) {
       this.otherDirection = false;
-      this.x += this.speed * dt;
+      this.speedX = +this.speed;
+    } else {
+      this.speedX = 0;
     }
     if (this.keyboard.UP && this.isGrounded) {
       this.isGrounded = false;

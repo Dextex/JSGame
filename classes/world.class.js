@@ -33,23 +33,30 @@ export class World {
     this.last = now;
     let self = this;
     this.update(deltaTime);
-    this.checkGroundCollsion();
+    this.player.moveCharacter(deltaTime);
+    this.checkHorizontalCollision();
+    this.player.applyGravity(deltaTime);
+    this.checkVerticalCollision();
+    this.updateCamera();
     this.draw();
     requestAnimationFrame(function (now) {
       self.loop(now);
     });
   }
 
-  update(dt) {
-    this.objectList.forEach((object) => {
-      object.update(dt);
-    });
+  updateCamera() {
     this.camera.followTarget(
       this.player,
       this.canvas.width,
       this.canvas.height,
       this.level.levelWidth,
     );
+  }
+
+  update(dt) {
+    this.objectList.forEach((object) => {
+      object.update(dt);
+    });
   }
 
   draw() {
@@ -62,7 +69,34 @@ export class World {
     this.ctx.restore();
   }
 
-  checkGroundCollsion() {
+  checkHorizontalCollision() {
+    // Left
+    let leftPoints = this.player.collider.getLeftPoints();
+    let isLeftPoint1 = this.level.isSolid(leftPoints[0].x, leftPoints[0].y);
+    let isLeftPoint2 = this.level.isSolid(leftPoints[1].x, leftPoints[1].y);
+    let isLeftPoint3 = this.level.isSolid(leftPoints[2].x, leftPoints[2].y);
+    if (isLeftPoint1 || isLeftPoint2 || isLeftPoint3) {
+      let col = Math.floor(leftPoints[0].x / this.level.tileSize);
+      let tileLeft = (col + 1) * this.level.tileSize;
+      let collider = this.player.collider;
+      this.player.x = tileLeft - collider.offsetX;
+    }
+
+    // RIGHT
+    let rightPoints = this.player.collider.getRightPoints();
+    let isRightPoint1 = this.level.isSolid(rightPoints[0].x, rightPoints[0].y);
+    let isRightPoint2 = this.level.isSolid(rightPoints[1].x, rightPoints[1].y);
+    let isRightPoint3 = this.level.isSolid(rightPoints[2].x, rightPoints[2].y);
+    if (isRightPoint1 || isRightPoint2 || isRightPoint3) {
+      let col = Math.floor(rightPoints[0].x / this.level.tileSize);
+      let tileRight = col * this.level.tileSize;
+      let collider = this.player.collider;
+
+      this.player.x = tileRight - collider.offsetX - collider.width;
+    }
+  }
+
+  checkVerticalCollision() {
     //BOTTOM
     let bottomPoints = this.player.collider.getBottomPoints();
 
@@ -90,31 +124,6 @@ export class World {
       let collider = this.player.collider;
       this.player.y = tileTop - collider.offsetY;
       this.player.speedY = 0;
-    }
-
-    // Left
-    let leftPoints = this.player.collider.getLeftPoints();
-    let isLeftPoint1 = this.level.isSolid(leftPoints[0].x, leftPoints[0].y);
-    let isLeftPoint2 = this.level.isSolid(leftPoints[1].x, leftPoints[1].y);
-    let isLeftPoint3 = this.level.isSolid(leftPoints[2].x, leftPoints[2].y);
-    if (isLeftPoint1 || isLeftPoint2 || isLeftPoint3) {
-      let col = Math.floor(leftPoints[0].x / this.level.tileSize);
-      let tileLeft = (col + 1) * this.level.tileSize;
-      let collider = this.player.collider;
-      this.player.x = tileLeft - collider.offsetX;
-    }
-
-    // RIGHT
-    let rightPoints = this.player.collider.getRightPoints();
-    let isRightPoint1 = this.level.isSolid(rightPoints[0].x, rightPoints[0].y);
-    let isRightPoint2 = this.level.isSolid(rightPoints[1].x, rightPoints[1].y);
-    let isRightPoint3 = this.level.isSolid(rightPoints[2].x, rightPoints[2].y);
-    if (isRightPoint1 || isRightPoint2 || isRightPoint3) {
-      let col = Math.floor(rightPoints[0].x / this.level.tileSize);
-      let tileRight = col * this.level.tileSize;
-      let collider = this.player.collider;
-
-      this.player.x = tileRight - collider.offsetX - collider.width;
     }
   }
 }
