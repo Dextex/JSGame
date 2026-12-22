@@ -119,22 +119,31 @@ export class Level extends GameObject {
     for (let y = 0; y < this.mapHeight; y++) {
       for (let x = 0; x < this.mapWidth; x++) {
         let tile = TILES[this.map[y][x]];
-        if (tile) {
-          // ctx.fillStyle = tile.color;
-          // ctx.fillRect(x * this.tileSize, y * this.tileSize, this.tileSize, this.tileSize);
-          ctx.drawImage(
-            this.tileset,
-            tile.x * TILESIZE,
-            tile.y * TILESIZE,
-            TILESIZE,
-            TILESIZE,
-            x * TILESIZE,
-            y * TILESIZE,
-            TILESIZE,
-            TILESIZE,
-          );
+        if (tile.solid == true) {
+          this.drawTile(ctx, this.tileset, tile, x, y, 0, 32);
+          if (y != 0) {
+            let tileAbove = TILES[this.map[y - 1][x]];
+            if (tileAbove.solid == false && tile.name == "dirt") {
+              let tile = TILES[3];
+              this.drawTile(ctx, this.tileset, tile, x, y, 16, 16);
+            }
+          }
         }
       }
     }
+  }
+
+  drawTile(ctx, tileset, tile, x, y, sourceOffsetY, height) {
+    ctx.drawImage(
+      tileset,
+      tile.x * TILESIZE,
+      tile.y * TILESIZE + sourceOffsetY,
+      TILESIZE,
+      height,
+      x * TILESIZE,
+      y * TILESIZE,
+      TILESIZE,
+      height,
+    );
   }
 }
