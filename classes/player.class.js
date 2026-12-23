@@ -2,27 +2,21 @@ import { BoxCollider } from "./boxCollider.class.js";
 import { MovableObject } from "./movableOject.class.js";
 
 export class Player extends MovableObject {
-  IMAGES_WALING = [
-    "img/2_character_pepe/2_walk/W-21.png",
-    "img/2_character_pepe/2_walk/W-22.png",
-    "img/2_character_pepe/2_walk/W-23.png",
-    "img/2_character_pepe/2_walk/W-24.png",
-    "img/2_character_pepe/2_walk/W-25.png",
-    "img/2_character_pepe/2_walk/W-26.png",
-  ];
-  imageCache = {};
-  currentImage = 0;
+  PLAYER_SPRITESHEET = "img/player/wizard.png";
+  playerTilesize = 64;
   img;
   keyboard;
   collider;
   isGrounded = true;
+  idleCounter = 1;
+  sx;
+  idleTimer = 0;
 
   constructor(keyboard) {
     super();
     this.keyboard = keyboard;
-    this.loadImage(this.IMAGES_WALING[0]);
-    this.loadImages(this.IMAGES_WALING);
-    this.collider = new BoxCollider(this, 0, 26, 50, 70);
+    this.loadImage(this.PLAYER_SPRITESHEET);
+    this.collider = new BoxCollider(this, 10, 0, 50, 60);
   }
 
   loadImage(path) {
@@ -41,7 +35,7 @@ export class Player extends MovableObject {
   update(dt) {
     super.update(dt);
     this.moveDirection();
-    this.animate();
+    this.animate(dt);
   }
 
   moveDirection() {
@@ -60,10 +54,26 @@ export class Player extends MovableObject {
     }
   }
 
-  animate() {
-    let i = this.currentImage % this.IMAGES_WALING.length;
-    let path = this.IMAGES_WALING[i];
-    this.img = this.imageCache[path];
-    this.currentImage++;
+  idle() {
+    let sx = 0;
+    let sy = 0;
+  }
+
+  draw(ctx) {
+    let sx = this.playerTilesize * this.idleCounter;
+    ctx.drawImage(this.img, sx, 64, 64, 64, this.x, this.y, 64, 64);
+    this.collider.draw(ctx);
+  }
+
+  animate(dt) {
+    this.idleTimer += dt;
+    if (this.idleTimer >= 0.2) {
+      // hierher: dein Weiterzählen samt if aus draw
+      this.idleCounter++;
+      if (this.idleCounter == 5) {
+        this.idleCounter = 1;
+      }
+      this.idleTimer = 0;
+    }
   }
 }
