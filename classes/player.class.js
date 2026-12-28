@@ -11,6 +11,9 @@ export class Player extends MovableObject {
   idleCounter = 1;
   sx;
   idleTimer = 0;
+  row = 1;
+  lastColumn = 4;
+  animationSpeed;
 
   constructor(keyboard) {
     super();
@@ -54,23 +57,27 @@ export class Player extends MovableObject {
     }
   }
 
-  idle() {
-    let sx = 0;
-    let sy = 0;
-  }
-
   draw(ctx) {
     let sx = this.playerTilesize * this.idleCounter;
-    ctx.drawImage(this.img, sx, 64, 64, 64, this.x, this.y, 64, 64);
+    ctx.drawImage(this.img, sx, this.row * this.playerTilesize, 64, 64, this.x, this.y, 64, 64);
     this.collider.draw(ctx);
   }
 
   animate(dt) {
+    if (this.speedX != 0) {
+      this.row = 0;
+      this.lastColumn = 8;
+      this.animationSpeed = 0.08;
+    } else {
+      this.row = 1;
+      this.lastColumn = 4;
+      this.animationSpeed = 0.2;
+    }
+
     this.idleTimer += dt;
-    if (this.idleTimer >= 0.2) {
-      // hierher: dein Weiterzählen samt if aus draw
+    if (this.idleTimer >= this.animationSpeed) {
       this.idleCounter++;
-      if (this.idleCounter == 5) {
+      if (this.idleCounter > this.lastColumn) {
         this.idleCounter = 1;
       }
       this.idleTimer = 0;

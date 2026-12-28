@@ -1,5 +1,5 @@
 export const TILESIZE = 32;
-export const TILESET = "./img/1_Tiles/darkEarth.png";
+export const TILESET = "./img/1_Tiles/forestTiles.png";
 export const TILES = {
   0: { name: "noting", solid: false },
   1: { name: "dirt", solid: true, x: 2, y: 1 },
