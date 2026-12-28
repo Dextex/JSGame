@@ -8,9 +8,9 @@ export class Player extends MovableObject {
   keyboard;
   collider;
   isGrounded = true;
-  idleCounter = 1;
+  animationCounter = 1;
   sx;
-  idleTimer = 0;
+  animationTimer = 0;
   row = 1;
   lastColumn = 4;
   animationSpeed;
@@ -58,7 +58,7 @@ export class Player extends MovableObject {
   }
 
   draw(ctx) {
-    let sx = this.playerTilesize * this.idleCounter;
+    let sx = this.playerTilesize * this.animationCounter;
     if (this.otherDirection) {
       ctx.save();
       ctx.translate(this.x + this.playerTilesize, this.y);
@@ -73,7 +73,12 @@ export class Player extends MovableObject {
   }
 
   animate(dt) {
-    if (this.speedX != 0) {
+    const oldRow = this.row;
+    if (!this.isGrounded) {
+      this.row = 2;
+      this.lastColumn = 8;
+      this.animationSpeed = 0.1;
+    } else if (this.speedX != 0) {
       this.row = 0;
       this.lastColumn = 8;
       this.animationSpeed = 0.08;
@@ -83,13 +88,18 @@ export class Player extends MovableObject {
       this.animationSpeed = 0.2;
     }
 
-    this.idleTimer += dt;
-    if (this.idleTimer >= this.animationSpeed) {
-      this.idleCounter++;
-      this.idleTimer = 0;
+    if (oldRow !== this.row) {
+      this.animationCounter = 1;
+      this.animationTimer = 0;
     }
-    if (this.idleCounter > this.lastColumn) {
-      this.idleCounter = 1;
+
+    this.animationTimer += dt;
+    if (this.animationTimer >= this.animationSpeed) {
+      this.animationCounter++;
+      this.animationTimer = 0;
+    }
+    if (this.animationCounter > this.lastColumn) {
+      this.animationCounter = 1;
     }
   }
 }
