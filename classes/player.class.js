@@ -77,10 +77,10 @@ export class Player extends MovableObject {
     this.idleTimer += dt;
     if (this.idleTimer >= this.animationSpeed) {
       this.idleCounter++;
-      if (this.idleCounter > this.lastColumn) {
-        this.idleCounter = 1;
-      }
       this.idleTimer = 0;
+    }
+    if (this.idleCounter > this.lastColumn) {
+      this.idleCounter = 1;
     }
   }
 }
