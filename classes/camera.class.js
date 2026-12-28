@@ -6,5 +6,6 @@ export class Camera {
     this.posx = target.x - canvasWidth / 2;
     this.posx = Math.max(0, this.posx);
     this.posx = Math.min(this.posx, levelWidth - canvasWidth);
+    this.posx = Math.round(this.posx);
   }
 }

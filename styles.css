@@ -4,4 +4,7 @@ body {
 
 canvas {
   border: solid 2px black;
+  width: 1440px;
+  height: 672px;
+  image-rendering: pixelated;
 }

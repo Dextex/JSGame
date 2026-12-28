@@ -17,6 +17,7 @@ export class World {
     this.canvas = canvas;
     this.keyboard = keyboard;
     this.ctx = this.canvas.getContext("2d");
+    this.ctx.imageSmoothingEnabled = false;
 
     this.level = new Level(60, 14);
     this.objectList.push(this.level);
