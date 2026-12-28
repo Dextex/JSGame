@@ -10,6 +10,8 @@ export class World {
   keyboard;
   objectList = [];
   camera;
+  sky;
+  trees;
 
   constructor(canvas, keyboard) {
     this.canvas = canvas;
@@ -23,6 +25,11 @@ export class World {
     this.objectList.push(this.player);
 
     this.camera = new Camera();
+    this.sky = new Image();
+    this.sky.src = "img/5_background/forest_sky.png";
+
+    this.trees = new Image();
+    this.trees.src = "img/5_background/forest_trees.png";
 
     this.last = performance.now();
     this.loop(this.last);
@@ -62,6 +69,7 @@ export class World {
 
   draw() {
     this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+    this.drawBackground();
     this.ctx.save();
     this.ctx.translate(-this.camera.posx, 0);
     this.objectList.forEach((object) => {
@@ -128,5 +136,14 @@ export class World {
       this.player.y = tileTop - collider.offsetY;
       this.player.speedY = 0;
     }
+  }
+
+  drawBackground() {
+    this.ctx.drawImage(this.sky, 0, 0, 800, 448);
+    this.ctx.drawImage(this.sky, 800, 0, 800, 448);
+    let offset = (this.camera.posx / 5) % 800;
+    this.ctx.drawImage(this.trees, -offset, 0, 800, 448);
+    this.ctx.drawImage(this.trees, -offset + 800, 0, 800, 448);
+    this.ctx.drawImage(this.trees, -offset + 1600, 0, 800, 448);
   }
 }
