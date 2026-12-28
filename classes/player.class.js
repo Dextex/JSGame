@@ -14,6 +14,8 @@ export class Player extends MovableObject {
   row = 1;
   lastColumn = 4;
   animationSpeed;
+  sleepCounter = 0;
+  sleepAfter = 15;
 
   constructor(keyboard) {
     super();
@@ -74,18 +76,24 @@ export class Player extends MovableObject {
 
   animate(dt) {
     const oldRow = this.row;
+
     if (!this.isGrounded) {
       this.row = 2;
       this.lastColumn = 8;
       this.animationSpeed = 0.1;
+      this.sleepCounter = 0;
     } else if (this.speedX != 0) {
       this.row = 0;
       this.lastColumn = 8;
       this.animationSpeed = 0.08;
+      this.sleepCounter = 0;
+    } else if (this.sleepAfter <= this.sleepCounter) {
+      this.sleepAnimation();
     } else {
       this.row = 1;
       this.lastColumn = 4;
       this.animationSpeed = 0.2;
+      this.sleepCounter += dt;
     }
 
     if (oldRow !== this.row) {
@@ -99,7 +107,20 @@ export class Player extends MovableObject {
       this.animationTimer = 0;
     }
     if (this.animationCounter > this.lastColumn) {
-      this.animationCounter = 1;
+      if (this.row == 5) {
+        this.animationCounter = 9;
+      } else {
+        this.animationCounter = 1;
+      }
+    }
+  }
+
+  sleepAnimation() {
+    this.row = 5;
+    this.lastColumn = 12;
+    this.animationSpeed = 0.08;
+    if (this.animationCounter >= 9) {
+      this.animationSpeed = 0.4;
     }
   }
 }
