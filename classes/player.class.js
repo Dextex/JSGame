@@ -59,7 +59,16 @@ export class Player extends MovableObject {
 
   draw(ctx) {
     let sx = this.playerTilesize * this.idleCounter;
-    ctx.drawImage(this.img, sx, this.row * this.playerTilesize, 64, 64, this.x, this.y, 64, 64);
+    if (this.otherDirection) {
+      ctx.save();
+      ctx.translate(this.x + this.playerTilesize, this.y);
+      ctx.scale(-1, 1);
+      ctx.drawImage(this.img, sx, this.row * this.playerTilesize, 64, 64, 0, 0, 64, 64);
+      ctx.restore();
+    } else {
+      ctx.drawImage(this.img, sx, this.row * this.playerTilesize, 64, 64, this.x, this.y, 64, 64);
+    }
+
     this.collider.draw(ctx);
   }
 
