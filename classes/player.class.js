@@ -24,6 +24,7 @@ export class Player extends MovableObject {
     this.collider = new BoxCollider(this, 10, 0, 50, 60);
     this.width = this.playerTilesize;
     this.height = this.playerTilesize;
+    this.speed = 200;
   }
 
   loadImage(path) {

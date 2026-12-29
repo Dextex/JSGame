@@ -20,7 +20,7 @@ export class World {
     this.ctx = this.canvas.getContext("2d");
     this.ctx.imageSmoothingEnabled = false;
 
-    this.level = new Level(60, 14);
+    this.level = new Level(90, 14);
     this.objectList.push(this.level);
 
     this.player = new Player(this.keyboard);
@@ -81,7 +81,7 @@ export class World {
       object.draw(this.ctx);
     });
     this.ctx.restore();
-    this.drawDarkness();
+    //this.drawDarkness();
   }
 
   checkHorizontalCollision() {
