@@ -22,6 +22,8 @@ export class Player extends MovableObject {
     this.keyboard = keyboard;
     this.loadImage(this.PLAYER_SPRITESHEET);
     this.collider = new BoxCollider(this, 10, 0, 50, 60);
+    this.width = this.playerTilesize;
+    this.height = this.playerTilesize;
   }
 
   loadImage(path) {

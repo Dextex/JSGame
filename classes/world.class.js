@@ -12,6 +12,7 @@ export class World {
   camera;
   sky;
   trees;
+  darkCanvas;
 
   constructor(canvas, keyboard) {
     this.canvas = canvas;
@@ -31,6 +32,9 @@ export class World {
 
     this.trees = new Image();
     this.trees.src = "img/5_background/forest_trees.png";
+
+    this.createSecondCanvas();
+    this.darkCtx;
 
     this.last = performance.now();
     this.loop(this.last);
@@ -77,6 +81,7 @@ export class World {
       object.draw(this.ctx);
     });
     this.ctx.restore();
+    this.drawDarkness();
   }
 
   checkHorizontalCollision() {
@@ -146,5 +151,32 @@ export class World {
     this.ctx.drawImage(this.trees, -offset, 0, 800, 448);
     this.ctx.drawImage(this.trees, -offset + 800, 0, 800, 448);
     this.ctx.drawImage(this.trees, -offset + 1600, 0, 800, 448);
+  }
+
+  drawDarkness() {
+    let x = this.player.x - this.camera.posx + this.player.width / 2;
+    let y = this.player.y + this.player.height / 2;
+    this.darkCtx.clearRect(0, 0, this.darkCanvas.width, this.darkCanvas.height);
+    this.darkCtx.fillStyle = "rgba(0, 0, 0, 0.9)";
+    this.darkCtx.fillRect(0, 0, this.canvas.width, this.canvas.height);
+
+    this.darkCtx.globalCompositeOperation = "destination-out";
+    this.darkCtx.beginPath();
+    this.darkCtx.arc(x, y, 50, 0, Math.PI * 2);
+    const gradient = this.darkCtx.createRadialGradient(x, y, 20, x, y, 50);
+    gradient.addColorStop(0, "rgba(0, 0, 0, 1)");
+    gradient.addColorStop(1, "rgba(0, 0, 0, 0)");
+    this.darkCtx.fillStyle = gradient;
+    this.darkCtx.fill();
+    this.darkCtx.globalCompositeOperation = "source-over"; // wieder normal malen
+
+    this.ctx.drawImage(this.darkCanvas, 0, 0);
+  }
+
+  createSecondCanvas() {
+    this.darkCanvas = document.createElement("canvas");
+    this.darkCanvas.width = this.canvas.width;
+    this.darkCanvas.height = this.canvas.height;
+    this.darkCtx = this.darkCanvas.getContext("2d");
   }
 }
