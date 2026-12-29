@@ -13,8 +13,9 @@ export class World {
   sky;
   trees;
   darkCanvas;
+  pointer;
 
-  constructor(canvas, keyboard) {
+  constructor(canvas, keyboard, pointer) {
     this.canvas = canvas;
     this.keyboard = keyboard;
     this.ctx = this.canvas.getContext("2d");
@@ -35,6 +36,8 @@ export class World {
 
     this.createSecondCanvas();
     this.darkCtx;
+
+    this.pointer = pointer;
 
     this.last = performance.now();
     this.loop(this.last);
@@ -81,7 +84,7 @@ export class World {
       object.draw(this.ctx);
     });
     this.ctx.restore();
-    //this.drawDarkness();
+    this.drawDarkness();
   }
 
   checkHorizontalCollision() {
@@ -161,16 +164,21 @@ export class World {
     this.darkCtx.fillRect(0, 0, this.canvas.width, this.canvas.height);
 
     this.darkCtx.globalCompositeOperation = "destination-out";
-    this.darkCtx.beginPath();
-    this.darkCtx.arc(x, y, 50, 0, Math.PI * 2);
-    const gradient = this.darkCtx.createRadialGradient(x, y, 20, x, y, 50);
-    gradient.addColorStop(0, "rgba(0, 0, 0, 1)");
-    gradient.addColorStop(1, "rgba(0, 0, 0, 0)");
-    this.darkCtx.fillStyle = gradient;
-    this.darkCtx.fill();
+    this.drawLight(x, y, 130);
+    this.drawLight(this.getPointerX(), this.getPointerY(), 40);
     this.darkCtx.globalCompositeOperation = "source-over"; // wieder normal malen
 
     this.ctx.drawImage(this.darkCanvas, 0, 0);
+  }
+
+  drawLight(x, y, radius) {
+    const gradient = this.darkCtx.createRadialGradient(x, y, radius * 0.4, x, y, radius);
+    gradient.addColorStop(0, "rgba(0, 0, 0, 1)");
+    gradient.addColorStop(1, "rgba(0, 0, 0, 0)");
+    this.darkCtx.fillStyle = gradient;
+    this.darkCtx.beginPath();
+    this.darkCtx.arc(x, y, radius, 0, Math.PI * 2);
+    this.darkCtx.fill();
   }
 
   createSecondCanvas() {
@@ -178,5 +186,15 @@ export class World {
     this.darkCanvas.width = this.canvas.width;
     this.darkCanvas.height = this.canvas.height;
     this.darkCtx = this.darkCanvas.getContext("2d");
+  }
+
+  getPointerX() {
+    let rect = this.canvas.getBoundingClientRect();
+    return ((this.pointer.x - rect.left) / rect.width) * this.canvas.width;
+  }
+
+  getPointerY() {
+    let rect = this.canvas.getBoundingClientRect();
+    return ((this.pointer.y - rect.top) / rect.height) * this.canvas.height;
   }
 }
