@@ -165,6 +165,8 @@ export class Level extends GameObject {
               this.drawTile(ctx, this.tileset, tile, x, y, 16, 16);
             }
           }
+        } else if (tile.name != "noting") {
+          this.drawTile(ctx, this.tileset, tile, x, y, 0, 32);
         }
       }
     }
