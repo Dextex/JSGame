@@ -1,5 +1,6 @@
 import { GameObject } from "./gameObject.class.js";
 import { TILESIZE, TILESET, TILES } from "../js/tiles.js";
+import { Cloud } from "./cloud.class.js";
 
 export class Level extends GameObject {
   map = [
@@ -64,16 +65,27 @@ export class Level extends GameObject {
   mapHeight = 10;
   levelWidth;
   tileset;
+  clouds;
 
   constructor(mapWidth, mapHeight) {
     super();
     this.mapWidth = mapWidth;
     this.mapHeight = mapHeight;
     this.levelWidth = this.getLevelWidth();
+    this.clouds = this.createdClouds(this.levelWidth);
     this.tileset = new Image();
     this.tileset.src = TILESET;
   }
 
+  createdClouds(levelWidth) {
+    let clouds = [];
+    clouds.push(new Cloud(80, 40, 12, levelWidth));
+    clouds.push(new Cloud(450, 90, 20, levelWidth));
+    clouds.push(new Cloud(820, 25, 15, levelWidth));
+    clouds.push(new Cloud(1250, 110, 24, levelWidth));
+    clouds.push(new Cloud(1650, 60, 10, levelWidth));
+    return clouds;
+  }
   initMap() {
     for (let y = 0; y < this.mapHeight; y++) {
       let tempArray = [];
@@ -115,7 +127,16 @@ export class Level extends GameObject {
     }
   }
 
+  update(dt) {
+    this.clouds.forEach((cloud) => {
+      cloud.update(dt);
+    });
+  }
+
   draw(ctx) {
+    this.clouds.forEach((cloud) => {
+      cloud.draw(ctx);
+    });
     for (let y = 0; y < this.mapHeight; y++) {
       for (let x = 0; x < this.mapWidth; x++) {
         let tile = TILES[this.map[y][x]];
