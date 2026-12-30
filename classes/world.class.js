@@ -18,6 +18,7 @@ export class World {
   maxLightRadiusPlayer = 100;
   minLightRadiusPointer = 60;
   maxLightRadiusPointer = 100;
+  maxLightDistance = 160;
 
   constructor(canvas, keyboard, pointer) {
     this.canvas = canvas;
@@ -168,12 +169,13 @@ export class World {
     this.darkCtx.fillRect(0, 0, this.canvas.width, this.canvas.height);
 
     this.darkCtx.globalCompositeOperation = "destination-out";
+    let lightPosition = this.getLightPosition(x, y);
     if (this.pointer.isPressed) {
       this.drawLight(x, y, this.minLightRadiusPlayer);
-      this.drawLight(this.getPointerX(), this.getPointerY(), this.maxLightRadiusPointer);
+      this.drawLight(lightPosition.x, lightPosition.y, this.maxLightRadiusPointer);
     } else {
       this.drawLight(x, y, this.maxLightRadiusPlayer);
-      this.drawLight(this.getPointerX(), this.getPointerY(), this.minLightRadiusPointer);
+      this.drawLight(lightPosition.x, lightPosition.y, this.minLightRadiusPointer);
     }
 
     this.darkCtx.globalCompositeOperation = "source-over"; // wieder normal malen
@@ -206,6 +208,21 @@ export class World {
   getPointerY() {
     let rect = this.canvas.getBoundingClientRect();
     return ((this.pointer.y - rect.top) / rect.height) * this.canvas.height;
+  }
+
+  getLightPosition(playerX, playerY) {
+    let pointerX = this.getPointerX();
+    let pointerY = this.getPointerY();
+    let distance = this.getDistance(playerX, playerY, pointerX, pointerY);
+
+    if (this.maxLightDistance > distance) {
+      return { x: pointerX, y: pointerY };
+    }
+
+    let factor = this.maxLightDistance / distance;
+    let wayX = pointerX - playerX;
+    let wayY = pointerY - playerY;
+    return { x: wayX * factor + playerX, y: wayY * factor + playerY };
   }
 
   getDistance(x1, y1, x2, y2) {
