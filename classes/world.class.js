@@ -14,6 +14,10 @@ export class World {
   trees;
   darkCanvas;
   pointer;
+  minLightRadiusPlayer = 60;
+  maxLightRadiusPlayer = 100;
+  minLightRadiusPointer = 60;
+  maxLightRadiusPointer = 100;
 
   constructor(canvas, keyboard, pointer) {
     this.canvas = canvas;
@@ -164,8 +168,14 @@ export class World {
     this.darkCtx.fillRect(0, 0, this.canvas.width, this.canvas.height);
 
     this.darkCtx.globalCompositeOperation = "destination-out";
-    this.drawLight(x, y, 130);
-    this.drawLight(this.getPointerX(), this.getPointerY(), 40);
+    if (this.pointer.isPressed) {
+      this.drawLight(x, y, this.minLightRadiusPlayer);
+      this.drawLight(this.getPointerX(), this.getPointerY(), this.maxLightRadiusPointer);
+    } else {
+      this.drawLight(x, y, this.maxLightRadiusPlayer);
+      this.drawLight(this.getPointerX(), this.getPointerY(), this.minLightRadiusPointer);
+    }
+
     this.darkCtx.globalCompositeOperation = "source-over"; // wieder normal malen
 
     this.ctx.drawImage(this.darkCanvas, 0, 0);
@@ -196,5 +206,12 @@ export class World {
   getPointerY() {
     let rect = this.canvas.getBoundingClientRect();
     return ((this.pointer.y - rect.top) / rect.height) * this.canvas.height;
+  }
+
+  getDistance(x1, y1, x2, y2) {
+    let distanceX = Math.abs(x1 - x2);
+    let distanceY = Math.abs(y1 - y2);
+    let distance = Math.hypot(distanceX, distanceY);
+    return distance;
   }
 }
