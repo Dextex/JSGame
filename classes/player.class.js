@@ -3,7 +3,6 @@ import { MovableObject } from "./movableOject.class.js";
 
 export class Player extends MovableObject {
   PLAYER_SPRITESHEET = "img/player/wizard.png";
-  playerTilesize = 64;
   keyboard;
   collider;
   isGrounded = true;
@@ -47,21 +46,6 @@ export class Player extends MovableObject {
       this.isGrounded = false;
       this.speedY = -700;
     }
-  }
-
-  draw(ctx) {
-    let sx = this.playerTilesize * this.animationCounter;
-    if (this.otherDirection) {
-      ctx.save();
-      ctx.translate(this.x + this.playerTilesize, this.y);
-      ctx.scale(-1, 1);
-      ctx.drawImage(this.img, sx, this.row * this.playerTilesize, 64, 64, 0, 0, 64, 64);
-      ctx.restore();
-    } else {
-      ctx.drawImage(this.img, sx, this.row * this.playerTilesize, 64, 64, this.x, this.y, 64, 64);
-    }
-
-    this.collider.draw(ctx);
   }
 
   chooseAnimation(dt) {

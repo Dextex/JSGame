@@ -2,6 +2,8 @@ import { MovableObject } from "./movableOject.class.js";
 
 export class Skitterer extends MovableObject {
   SPRITESHEET = "img/enemies/skitterer.png";
+  startPositionX;
+  patrolDistance = 60;
 
   constructor(x, y, width, height) {
     super(x, y, width, height);
@@ -11,33 +13,23 @@ export class Skitterer extends MovableObject {
     this.speedX = this.speed;
     this.lastColumn = 8;
     this.animationSpeed = 0.08;
+    this.startPositionX = x;
   }
 
   update(dt) {
     super.update(dt);
-    if (this.collider) {
-      this.collider.getBounds();
-    }
 
+    this.moveDirection();
     this.animate(dt);
   }
 
-  draw(ctx) {
-    let sx = this.width * this.animationCounter;
-    ctx.drawImage(
-      this.img,
-      sx,
-      this.row * this.width,
-      this.width,
-      this.height,
-      this.x,
-      this.y,
-      this.width,
-      this.height,
-    );
-
-    if (this.collider) {
-      this.collider.draw(ctx);
+  moveDirection() {
+    if (this.x > this.startPositionX + this.patrolDistance) {
+      this.otherDirection = true;
+      this.speedX = -this.speed;
+    } else if (this.x < this.startPositionX - this.patrolDistance) {
+      this.otherDirection = false;
+      this.speedX = this.speed;
     }
   }
 }

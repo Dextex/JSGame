@@ -10,6 +10,7 @@ export class MovableObject extends GameObject {
   lastColumn = 4;
   animationSpeed;
   loopStart = 1;
+  otherDirection = false;
 
   update(dt) {
     super.update(dt);
@@ -35,6 +36,20 @@ export class MovableObject extends GameObject {
     }
     if (this.animationCounter > this.lastColumn) {
       this.animationCounter = this.loopStart;
+    }
+  }
+
+  draw(ctx) {
+    super.draw(ctx);
+    let sx = this.width * this.animationCounter;
+    if (this.otherDirection) {
+      ctx.save();
+      ctx.translate(this.x + this.width, this.y);
+      ctx.scale(-1, 1);
+      ctx.drawImage(this.img, sx, this.row * this.width, 64, 64, 0, 0, 64, 64);
+      ctx.restore();
+    } else {
+      ctx.drawImage(this.img, sx, this.row * this.width, 64, 64, this.x, this.y, 64, 64);
     }
   }
 }
