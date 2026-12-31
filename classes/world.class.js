@@ -41,7 +41,7 @@ export class World {
     this.trees = new Image();
     this.trees.src = "img/5_background/forest_trees.png";
 
-    this.enemies.push(new Skitterer(544, 320, 64, 64));
+    this.enemies.push(new Skitterer(544, 320, 64, 64, this.level));
     this.objectList.push(this.enemies[0]);
 
     this.createSecondCanvas();
