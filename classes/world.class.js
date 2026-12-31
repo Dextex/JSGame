@@ -45,7 +45,7 @@ export class World {
     this.enemies.push(new Skitterer(544, 320, 64, 64, this.level));
     this.objectList.push(this.enemies[0]);
 
-    this.enemies.push(new ShadowBat(250, 200, 64, 64, this.level));
+    this.enemies.push(new ShadowBat(800, 192, 64, 64));
     this.objectList.push(this.enemies[1]);
 
     this.createSecondCanvas();
@@ -64,7 +64,9 @@ export class World {
     let self = this;
     this.update(deltaTime);
     this.player.moveCharacter(deltaTime);
-    this.enemies[0].moveCharacter(deltaTime);
+    this.enemies.forEach((enemy) => {
+      enemy.moveCharacter(deltaTime);
+    });
     this.checkHorizontalCollision();
     this.player.applyGravity(deltaTime);
     this.checkVerticalCollision();
