@@ -3,6 +3,7 @@ import { Level } from "../classes/level.class.js";
 import { Camera } from "./camera.class.js";
 import { TILESIZE } from "../js/tiles.js";
 import { Skitterer } from "./skitterer.class.js";
+import { ShadowBat } from "./shadowBat.class.js";
 
 export class World {
   player;
@@ -43,6 +44,9 @@ export class World {
 
     this.enemies.push(new Skitterer(544, 320, 64, 64, this.level));
     this.objectList.push(this.enemies[0]);
+
+    this.enemies.push(new ShadowBat(250, 200, 64, 64, this.level));
+    this.objectList.push(this.enemies[1]);
 
     this.createSecondCanvas();
     this.darkCtx;
