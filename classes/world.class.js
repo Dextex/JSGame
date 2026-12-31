@@ -2,6 +2,7 @@ import { Player } from "../classes/player.class.js";
 import { Level } from "../classes/level.class.js";
 import { Camera } from "./camera.class.js";
 import { TILESIZE } from "../js/tiles.js";
+import { Skitterer } from "./skitterer.class.js";
 
 export class World {
   player;
@@ -14,6 +15,7 @@ export class World {
   trees;
   darkCanvas;
   pointer;
+  enemies = [];
   minLightRadiusPlayer = 60;
   maxLightRadiusPlayer = 100;
   minLightRadiusPointer = 60;
@@ -39,6 +41,9 @@ export class World {
     this.trees = new Image();
     this.trees.src = "img/5_background/forest_trees.png";
 
+    this.enemies.push(new Skitterer(150, 80, 64, 64));
+    this.objectList.push(this.enemies[0]);
+
     this.createSecondCanvas();
     this.darkCtx;
 
@@ -55,6 +60,7 @@ export class World {
     let self = this;
     this.update(deltaTime);
     this.player.moveCharacter(deltaTime);
+    this.enemies[0].moveCharacter(deltaTime);
     this.checkHorizontalCollision();
     this.player.applyGravity(deltaTime);
     this.checkVerticalCollision();

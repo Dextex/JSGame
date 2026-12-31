@@ -5,8 +5,18 @@ export class GameObject {
   y = 80;
   otherDirection = false;
   collider;
+  img;
+  animationCounter = 0;
+  row = 1;
 
-  update() {
+  constructor(x, y, width, height) {
+    this.x = x;
+    this.y = y;
+    this.height = height;
+    this.width = width;
+  }
+
+  update(dt) {
     if (this.collider) {
       this.collider.getBounds();
     }
@@ -27,5 +37,8 @@ export class GameObject {
     }
   }
 
-  constructor() {}
+  loadImage(path) {
+    this.img = new Image();
+    this.img.src = path;
+  }
 }

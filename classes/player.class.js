@@ -4,32 +4,18 @@ import { MovableObject } from "./movableOject.class.js";
 export class Player extends MovableObject {
   PLAYER_SPRITESHEET = "img/player/wizard.png";
   playerTilesize = 64;
-  img;
   keyboard;
   collider;
   isGrounded = true;
-  animationCounter = 1;
-  sx;
-  animationTimer = 0;
-  row = 1;
-  lastColumn = 4;
-  animationSpeed;
   sleepCounter = 0;
   sleepAfter = 15;
 
   constructor(keyboard) {
-    super();
+    super(120, 80, 64, 64);
     this.keyboard = keyboard;
     this.loadImage(this.PLAYER_SPRITESHEET);
     this.collider = new BoxCollider(this, 10, 0, 50, 60);
-    this.width = this.playerTilesize;
-    this.height = this.playerTilesize;
     this.speed = 200;
-  }
-
-  loadImage(path) {
-    this.img = new Image();
-    this.img.src = path;
   }
 
   loadImages(arr) {
@@ -43,6 +29,7 @@ export class Player extends MovableObject {
   update(dt) {
     super.update(dt);
     this.moveDirection();
+    this.chooseAnimation(dt);
     this.animate(dt);
   }
 
@@ -77,17 +64,19 @@ export class Player extends MovableObject {
     this.collider.draw(ctx);
   }
 
-  animate(dt) {
+  chooseAnimation(dt) {
     const oldRow = this.row;
 
     if (!this.isGrounded) {
       this.row = 2;
       this.lastColumn = 8;
+      this.loopStart = 1;
       this.animationSpeed = 0.1;
       this.sleepCounter = 0;
     } else if (this.speedX != 0) {
       this.row = 0;
       this.lastColumn = 8;
+      this.loopStart = 1;
       this.animationSpeed = 0.08;
       this.sleepCounter = 0;
     } else if (this.sleepAfter <= this.sleepCounter) {
@@ -95,6 +84,7 @@ export class Player extends MovableObject {
     } else {
       this.row = 1;
       this.lastColumn = 4;
+      this.loopStart = 1;
       this.animationSpeed = 0.2;
       this.sleepCounter += dt;
     }
@@ -103,23 +93,11 @@ export class Player extends MovableObject {
       this.animationCounter = 1;
       this.animationTimer = 0;
     }
-
-    this.animationTimer += dt;
-    if (this.animationTimer >= this.animationSpeed) {
-      this.animationCounter++;
-      this.animationTimer = 0;
-    }
-    if (this.animationCounter > this.lastColumn) {
-      if (this.row == 5) {
-        this.animationCounter = 9;
-      } else {
-        this.animationCounter = 1;
-      }
-    }
   }
 
   sleepAnimation() {
     this.row = 5;
+    this.loopStart = 9;
     this.lastColumn = 12;
     this.animationSpeed = 0.08;
     if (this.animationCounter >= 9) {
