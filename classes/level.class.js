@@ -13,7 +13,6 @@ export class Level extends GameObject {
 
   constructor(mapWidth, mapHeight) {
     super();
-
     this.map = MAP;
     this.mapWidth = mapWidth;
     this.mapHeight = mapHeight;
@@ -31,19 +30,6 @@ export class Level extends GameObject {
     clouds.push(new Cloud(1250, 110, 24, levelWidth));
     clouds.push(new Cloud(1650, 60, 10, levelWidth));
     return clouds;
-  }
-  initMap() {
-    for (let y = 0; y < this.mapHeight; y++) {
-      let tempArray = [];
-      for (let x = 0; x < this.mapWidth; x++) {
-        if (y == this.mapHeight - 1) {
-          tempArray.push(2);
-        } else {
-          tempArray.push(0);
-        }
-      }
-      this.map.push(tempArray);
-    }
   }
 
   getLevelWidth() {
